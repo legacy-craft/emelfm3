@@ -50,20 +50,45 @@ Designed for speed, low resource usage, and full keyboard-driven workflow, it in
 
 ## Installation
 
+### Package Installation (Recommended)
+
+- **Arch Linux (`pacman`):**
+  ```bash
+  makepkg -si
+  ```
+  *(or install the built package with `sudo pacman -U emelfm3-1.0-1-any.pkg.tar.zst`)*
+
+- **Debian / Ubuntu / Linux Mint (`apt`):**
+  ```bash
+  sudo apt install ./packages/emelfm3_1.0-1_all.deb
+  ```
+
+- **Fedora / RHEL / CentOS (`dnf`):**
+  ```bash
+  sudo dnf install ./packages/emelfm3-1.0-1.noarch.rpm
+  ```
+
+To rebuild all `.deb` and `.rpm` packages at any time:
+```bash
+./build-packages.sh
+```
+
+---
+
 ### Option 1: Quick One-Liner Install (User Local)
 
 ```bash
 mkdir -p ~/.local/bin ~/.local/share/applications && \
-curl -fsSL https://githubusercontent.com -o ~/.local/bin/emelfm3 && \
+curl -fsSL https://raw.githubusercontent.com/legacy-craft/emelfm3/main/emelfm3.py -o ~/.local/bin/emelfm3 && \
 chmod +x ~/.local/bin/emelfm3 && \
-curl -fsSL https://githubusercontent.com -o ~/.local/share/applications/emelfm3.desktop && \
+curl -fsSL https://raw.githubusercontent.com/legacy-craft/emelfm3/main/emelfm3.desktop -o ~/.local/share/applications/emelfm3.desktop && \
 sed -i "s|Exec=emelfm3|Exec=\$HOME/.local/bin/emelfm3|g" ~/.local/share/applications/emelfm3.desktop
 ```
 
 ### Option 2: Manual Install via Git
 
 ```bash
-git clone https://github.com
+git clone https://github.com/legacy-craft/emelfm3.git
 cd emelfm3
 mkdir -p ~/.local/bin ~/.local/share/applications
 install -Dm755 emelfm3.py ~/.local/bin/emelfm3
