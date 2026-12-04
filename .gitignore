@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment and local configurations
+.env
+.env.local
+.env.*.local
+
+# AI Studio assets and temp files
+public/assets/aistudio/
+.aistudio/
+bun.lock
+
+# OS metadata
+.DS_Store
+Thumbs.db

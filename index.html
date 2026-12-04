@@ -2,6 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // In AI Studio iframe environments, Vite WebSocket HMR is disabled
+      window.addEventListener('unhandledrejection', function (event) {
+        var reason = event.reason;
+        var msg = (reason && (reason.message || String(reason))) || '';
+        var stack = (reason && reason.stack) || '';
+        if (
+          msg.includes('WebSocket') ||
+          msg.includes('vite-hmr') ||
+          stack.includes('createWebSocketModuleRunnerTransport') ||
+          stack.includes('@vite/client')
+        ) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      });
+      window.addEventListener(
+        'error',
+        function (event) {
+          var msg = event.message || '';
+          var filename = event.filename || '';
+          if (
+            msg.includes('WebSocket') ||
+            msg.includes('vite-hmr') ||
+            filename.includes('@vite/client')
+          ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>emelFM3 - Orthodox File Manager</title>
     <meta name="description" content="Lightweight orthodox dual-pane file manager with built-in file viewer, recursive search, bookmarks, filters, and embedded shell pane." />
