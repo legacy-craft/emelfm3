@@ -1,0 +1,5 @@
+{
+  "name": "emelFM3",
+  "description": "Lightweight orthodox dual-pane file manager with built-in file viewer, recursive search, bookmarks, filters, and embedded shell pane.",
+  "requestFramePermissions": []
+}
