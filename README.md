@@ -1,5 +1,9 @@
 # emelFM3
 
+![License](https://img.shields.io/badge/License-GPLv3-blue.svg)
+![Platform](https://img.shields.io/badge/Platform-Linux%20i386-0078D6.svg)
+![Development](https://img.shields.io/badge/Development-AI--Assisted-lightgrey.svg)
+
 **emelFM3** is a lightweight, single-file orthodox dual-pane file manager for Linux built with **Python 3** and **GTK 3**, inspired by the classic **emelFM** and **emelFM2**.
 
 Designed for speed, low resource usage, and full keyboard-driven workflow, it integrates seamlessly with your native GTK desktop theme while providing an embedded command output pane and quick file operations.
